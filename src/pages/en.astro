@@ -63,11 +63,18 @@ import Layout from '../layouts/Layout.astro';
                         <h3>QMS Pro</h3>
                         <p class="en-price">$4.99<span>/month</span> or $49 <span>lifetime</span></p>
                         <p>LTS kernel, all core features. Monthly payments don&rsquo;t count toward lifetime.</p>
+                        <div class="en-buy">
+                            <a href="https://www.creem.io/product/prod_6ppnYEPyA7cONUuWqecTJp" class="btn btn-primary" target="_blank" rel="noopener">Buy lifetime &mdash; $49</a>
+                            <a href="https://www.creem.io/product/prod_54G3tkvFHM76j4QykZJiZS" class="btn btn-primary" target="_blank" rel="noopener">Subscribe &mdash; $4.99/month</a>
+                        </div>
                     </div>
                     <div class="en-price-card en-price-rt">
                         <h3>QMS RT</h3>
                         <p class="en-price">$149 <span>lifetime</span></p>
                         <p>PREEMPT_RT real-time kernel, single system. Measured latency: average 35 &micro;s, max 50 &micro;s.</p>
+                        <div class="en-buy">
+                            <a href="https://www.creem.io/product/prod_WckGCbzTNhgsg8giQhcpG" class="btn btn-primary" target="_blank" rel="noopener">Buy RT &mdash; $149</a>
+                        </div>
                     </div>
                     <div class="en-price-card">
                         <h3>Pro &rarr; RT upgrade</h3>
@@ -76,6 +83,7 @@ import Layout from '../layouts/Layout.astro';
                     </div>
                 </div>
                 <p class="en-trial-note">Free 3-day trial for both versions.</p>
+                <p class="en-trial-note">After payment, your license key is sent to your email. Activate it online in the QMS Audio software. Secure checkout by Creem.</p>
             </div>
 
             <div class="en-cta">
@@ -208,6 +216,15 @@ import Layout from '../layouts/Layout.astro';
     .en-trial-note {
         margin-top: 20px;
         color: var(--text-muted);
+    }
+    .en-buy {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+    }
+    .en-buy .btn {
+        text-align: center;
     }
     .en-cta {
         background: var(--bg-card);
