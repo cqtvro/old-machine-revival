@@ -21,8 +21,6 @@ bannerGradient: "linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%)"
 
 ![全工况实测数据汇总：Mac mini 2014 高配 vs 低配](/images/qms-rt-low-jitter-table.png)
 
-*(说明：所有数据均为 `Min / Avg / Max` 微秒实测值；`qms-rt-bench` 最大抖动 `<= 88 µs` 即达成 `ULTRA-PASS` 实时认证，`<= 100 µs` 为 `PASS`。)*
-
 ---
 
 ## 二、从实测数据读懂 4 条选机与接法铁律
