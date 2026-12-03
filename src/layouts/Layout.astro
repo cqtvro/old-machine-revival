@@ -105,6 +105,11 @@ const defaultStructuredData = {
                     <li><a href="/#pricing" class="nav-item" id="nav-pricing">定价</a></li>
                     <li><a href="/#support" class="nav-item" id="nav-support">支持</a></li>
                     <li><a href="/blog" class:list={["nav-item", { active: currentPath.startsWith('/blog') }]} id="nav-blog">博客</a></li>
+                    {currentPath.startsWith('/en') ? (
+                        <li><a href="/" class="nav-item lang-switch" id="nav-lang">中文</a></li>
+                    ) : (
+                        <li><a href="/en" class="nav-item lang-switch" id="nav-lang">EN</a></li>
+                    )}
                 </ul>
             </nav>
 
@@ -148,6 +153,11 @@ const defaultStructuredData = {
             <li><a href="/#pricing" class="mobile-nav-item">定价</a></li>
             <li><a href="/#support" class="mobile-nav-item">支持</a></li>
             <li><a href="/blog" class:list={["mobile-nav-item", { active: currentPath.startsWith('/blog') }]}>博客</a></li>
+            {currentPath.startsWith('/en') ? (
+                <li><a href="/" class="mobile-nav-item lang-switch">中文 / Chinese</a></li>
+            ) : (
+                <li><a href="/en" class="mobile-nav-item lang-switch">EN / English</a></li>
+            )}
             <li><a href="#contact" class="mobile-nav-item highlight-contact" data-trigger-contact style="color: var(--primary); font-weight: bold; border-top: 1px dashed var(--border); margin-top: 5px; padding-top: 10px;">💬 微信咨询/购买</a></li>
         </ul>
     </nav>
