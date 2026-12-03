@@ -336,6 +336,14 @@ button {
     background-color: var(--primary-light);
 }
 
+/* Language switch (EN / 中文) */
+.nav-item.lang-switch {
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 0.5rem 0.8rem;
+}
+
 .header-actions {
     display: flex;
     align-items: center;
@@ -463,6 +471,13 @@ button {
 .mobile-nav-item:hover, .mobile-nav-item.active {
     background-color: var(--primary-light);
     color: var(--primary);
+}
+
+/* Language switch (mobile drawer) */
+.mobile-nav-item.lang-switch {
+    border: 1px solid var(--border);
+    text-align: center;
+    letter-spacing: 1px;
 }
 
 @keyframes slideDown {
