@@ -11,9 +11,10 @@ interface Props {
 }
 
 const {
-    title = '老机复活 | 让旧设备重新绽放光芒',
-    description = '老机复活是一个专注于旧电脑、旧手机、老游戏机等硬件的清理、升级、改装与轻量级系统优化的个人博客。用爱与技术赋予老硬件新的生命。',
+    title = '七木数播 QMS Audio | 把旧电脑变成万元级数播',
+    description = '七木数播 QMS Audio OS：把闲置的 Mac mini、HP T620、旧笔记本变成一台万元级数播。实时内核实测最大延迟 50 微秒，SACD ISO 原盘直读，DSD 源码直出。Pro ¥299 终身，RT ¥599 终身，免费试用 3 天。',
     currentPath = '/',
+ 
     type = 'website',
     structuredData,
     noindex = false,
@@ -29,14 +30,14 @@ const defaultStructuredData = {
     '@graph': [
         {
             '@type': 'WebSite',
-            name: '老机复活',
+            name: '七木数播 QMS Audio',
             url: new URL('/', site).toString(),
             description,
             inLanguage: 'zh-CN',
         },
         {
             '@type': 'Organization',
-            name: '老机复活',
+            name: '七木数播 QMS Audio',
             url: new URL('/', site).toString(),
         },
     ],
@@ -51,10 +52,10 @@ const defaultStructuredData = {
     <title>{title}</title>
     <meta name="description" content={description}>
     {noindex && <meta name="robots" content="noindex,follow">}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.ico">
     <link rel="canonical" href={canonicalUrl}>
-    <link rel="alternate" type="application/rss+xml" title="老机复活 RSS" href={new URL('/rss.xml', site).toString()}>
-    <meta property="og:site_name" content="老机复活">
+    <link rel="alternate" type="application/rss+xml" title="七木数播 QMS Audio RSS" href={new URL('/rss.xml', site).toString()}>
+    <meta property="og:site_name" content="七木数播 QMS Audio">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
@@ -84,43 +85,26 @@ const defaultStructuredData = {
     <!-- Top Progress Bar -->
     <div id="page-progress" class="page-progress"></div>
 
-    <!-- Globally Exclusive Feature Banner -->
-    <div class="global-announcement-banner">
-        <div class="announcement-content">
-            <span class="announcement-fire-icon">🔥</span>
-            <span class="announcement-text">
-                <strong>重磅首发</strong>：七木数播 QMS Audio OS ISO 4.1.1 纯血正式版全球发售！全内存驻留架构、免盘深度试听。
-            </span>
-            <a href="/blog/qms-audio-os-install-guide" class="announcement-link">查看安装教程 &rarr;</a>
-        </div>
-    </div>
-
     <!-- Header & Navigation -->
     <header class="site-header">
         <div class="header-container">
             <a href="/" class="logo" id="logo-link">
-                <svg viewBox="0 0 100 100" class="logo-svg" aria-hidden="true">
-                    <rect x="15" y="15" width="70" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="6" />
-                    <line x1="25" y1="50" x2="75" y2="50" stroke="currentColor" stroke-dasharray="2,2" stroke-width="2" />
-                    <path d="M35,65 L25,85 L75,85 L65,65 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" />
-                    <path d="M50,45 C50,30 35,25 35,25 C35,25 45,35 50,45 Z" fill="currentColor" />
-                    <path d="M50,45 C50,30 65,25 65,25 C65,25 55,35 50,45 Z" fill="currentColor" />
-                    <circle cx="50" cy="45" r="3" fill="currentColor" />
-                </svg>
+                <img src="/images/qms-logo.png" alt="七木数播 QMS Audio" class="logo-img" width="44" height="44" />
                 <div class="logo-text">
-                    <span class="brand-title">老机复活</span>
-                    <span class="brand-subtitle">Old Machine Revival</span>
+                    <span class="brand-title">七木数播</span>
+                    <span class="brand-subtitle">QMS Audio</span>
                 </div>
             </a>
 
             <!-- Desktop Navigation -->
-            <!-- Desktop Navigation -->
             <nav class="desktop-nav" aria-label="主导航">
                 <ul>
                     <li><a href="/" class:list={["nav-item", { active: currentPath === '/' }]} id="nav-home">首页</a></li>
-                    <li><a href="/blog" class:list={["nav-item", { active: currentPath.startsWith('/blog') }]} id="nav-blog">精选博客</a></li>
-                    <li><a href="/bbs" class:list={["nav-item", { active: currentPath.startsWith('/bbs') }]} id="nav-bbs">社区论坛</a></li>
-                    <li><a href="/about" class:list={["nav-item", { active: currentPath === '/about' }]} id="nav-about">关于本站</a></li>
+                    <li><a href="/qms-features" class:list={["nav-item", { active: currentPath.startsWith('/qms-features') }]} id="nav-product">产品</a></li>
+                    <li><a href="/#download" class="nav-item" id="nav-download">下载</a></li>
+                    <li><a href="/#pricing" class="nav-item" id="nav-pricing">定价</a></li>
+                    <li><a href="/#support" class="nav-item" id="nav-support">支持</a></li>
+                    <li><a href="/blog" class:list={["nav-item", { active: currentPath.startsWith('/blog') }]} id="nav-blog">博客</a></li>
                 </ul>
             </nav>
 
@@ -159,9 +143,11 @@ const defaultStructuredData = {
     <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="移动端导航" style="display: none;">
         <ul>
             <li><a href="/" class:list={["mobile-nav-item", { active: currentPath === '/' }]}>首页</a></li>
-            <li><a href="/blog" class:list={["mobile-nav-item", { active: currentPath.startsWith('/blog') }]}>精选博客</a></li>
-            <li><a href="/bbs" class:list={["mobile-nav-item", { active: currentPath.startsWith('/bbs') }]}>社区论坛</a></li>
-            <li><a href="/about" class:list={["mobile-nav-item", { active: currentPath === '/about' }]}>关于本站</a></li>
+            <li><a href="/qms-features" class:list={["mobile-nav-item", { active: currentPath.startsWith('/qms-features') }]}>产品</a></li>
+            <li><a href="/#download" class="mobile-nav-item">下载</a></li>
+            <li><a href="/#pricing" class="mobile-nav-item">定价</a></li>
+            <li><a href="/#support" class="mobile-nav-item">支持</a></li>
+            <li><a href="/blog" class:list={["mobile-nav-item", { active: currentPath.startsWith('/blog') }]}>博客</a></li>
             <li><a href="#contact" class="mobile-nav-item highlight-contact" data-trigger-contact style="color: var(--primary); font-weight: bold; border-top: 1px dashed var(--border); margin-top: 5px; padding-top: 10px;">💬 微信咨询/购买</a></li>
         </ul>
     </nav>
@@ -175,22 +161,24 @@ const defaultStructuredData = {
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <span class="footer-logo">🌱 老机复活</span>
-                <p class="footer-tagline">用代码和螺丝刀，赋予陈旧硬件第二次春天。</p>
+                <span class="footer-logo">七木数播 QMS Audio</span>
+                <p class="footer-tagline">把旧电脑变成万元级数播。老机复活出品。</p>
             </div>
             <div class="footer-links">
                 <h4>快速链接</h4>
                 <ul>
                     <li><a href="/">回到首页</a></li>
-                    <li><a href="/blog">所有案例</a></li>
+                    <li><a href="/qms-features">产品功能</a></li>
+                    <li><a href="/#download">下载试用</a></li>
+                    <li><a href="/blog">博客文章</a></li>
                     <li><a href="/bbs">社区论坛</a></li>
-                    <li><a href="/about">关于小站</a></li>
+                    <li><a href="/about">关于本站</a></li>
                     <li><a href="/privacy">隐私政策</a></li>
                     <li><a href="/terms">免责声明</a></li>
                 </ul>
             </div>
             <div class="footer-copyright">
-                <p>&copy; 2026 老机复活 (Old Machine Revival). Powered by Astro &amp; Vanilla CSS.</p>
+                <p>&copy; 2026 七木数播 QMS Audio · 老机复活出品. Powered by Astro &amp; Vanilla CSS.</p>
                 <p class="eco-friendly-text">💚 绿化环境，理性升级，让闲置硬件发光发热。</p>
             </div>
         </div>
@@ -245,43 +233,16 @@ const defaultStructuredData = {
             }
         }
 
-        // Global Announcement Banner Scroll Adjuster
-        function initBannerScroll() {
-            const banner = document.querySelector('.global-announcement-banner') as HTMLElement;
-            const header = document.querySelector('.site-header') as HTMLElement;
-            if (!banner || !header) return;
-
-            function handleScroll() {
-                const bannerHeight = banner.offsetHeight;
-                const scrollY = window.scrollY;
-                
-                // Dynamically set CSS variable for main content spacing
-                document.documentElement.style.setProperty('--global-banner-height', `${bannerHeight}px`);
-                
-                if (scrollY > bannerHeight) {
-                    header.style.top = '0px';
-                } else {
-                    header.style.top = `${bannerHeight - scrollY}px`;
-                }
-            }
-
-            window.addEventListener('scroll', handleScroll, { passive: true });
-            window.addEventListener('resize', handleScroll, { passive: true });
-            handleScroll();
-        }
-
         // Init on page load
         document.addEventListener('DOMContentLoaded', () => {
             initTheme();
             initMobileNav();
-            initBannerScroll();
         });
 
         // Re-init on Astro page transitions (View Transitions)
         document.addEventListener('astro:after-swap', () => {
             initTheme();
             initMobileNav();
-            initBannerScroll();
         });
     </script>
     <ContactWidget />
@@ -293,82 +254,21 @@ const defaultStructuredData = {
 <style is:global>
     @import '../styles/style.css';
 
-    /* Global Announcement Banner */
-    .global-announcement-banner {
-        background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);
-        color: white;
-        padding: 10px 24px;
-        text-align: center;
-        font-size: 0.92rem;
-        box-shadow: 0 2px 8px rgba(255, 75, 43, 0.2);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        width: 100%;
-        position: relative;
-        z-index: 1010;
-        animation: pulseGradient 4s infinite alternate;
+    /* Header logo mark (gold QM) */
+    .logo-img {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+        transition: transform var(--transition-normal);
     }
-    .announcement-content {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .announcement-fire-icon {
-        font-size: 1.1rem;
-        display: inline-block;
-        animation: scaleUpDown 1.2s infinite alternate;
-    }
-    .announcement-text {
-        font-weight: 500;
-        letter-spacing: 0.2px;
-    }
-    .announcement-text strong {
-        font-weight: 800;
-        background: rgba(255, 255, 255, 0.25);
-        padding: 1px 5px;
-        border-radius: 3px;
-        margin: 0 2px;
-    }
-    .announcement-link {
-        color: #fff;
-        text-decoration: underline;
-        font-weight: 700;
-        margin-left: 2px;
-        transition: opacity 0.2s ease;
-    }
-    .announcement-link:hover {
-        opacity: 0.9;
-        text-decoration: none;
-    }
-    @keyframes pulseGradient {
-        0% {
-            filter: hue-rotate(0deg);
-        }
-        100% {
-            filter: hue-rotate(15deg);
-        }
-    }
-    @keyframes scaleUpDown {
-        0% { transform: scale(1); }
-        100% { transform: scale(1.22); }
-    }
-    
-    /* Dynamically adjust main content spacing below fixed header + banner */
-    .main-content {
-        margin-top: calc(var(--header-height) + var(--global-banner-height, 42px)) !important;
+    .logo:hover .logo-img {
+        transform: rotate(5deg) scale(1.05);
     }
 
-    @media (max-width: 768px) {
-        .global-announcement-banner {
-            padding: 8px 16px;
-            font-size: 0.82rem;
-        }
-        .announcement-content {
-            gap: 4px;
-        }
+    /* Main content sits directly below the fixed header (no announcement banner) */
+    .main-content {
+        margin-top: var(--header-height) !important;
     }
 </style>
