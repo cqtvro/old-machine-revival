@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Calculator from '../components/Calculator.astro';
-import ProfileCard from '../components/ProfileCard.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
@@ -11,155 +10,234 @@ const featuredPosts = sortedPosts.slice(0, 4);
 ---
 
 <Layout
-    title="老机复活 | Daphile 数播教程、旧电脑改造与 Hi-Fi 反玄学"
-    description="老机复活专注 Daphile 数播教程、旧电脑/洋垃圾硬件改造、低成本 Hi-Fi 方案与音响反玄学实测，用数据和折腾经验帮你少交智商税。"
+    title="七木数播 QMS Audio | 把旧电脑变成万元级数播"
+    description="七木数播 QMS Audio OS：把闲置的 Mac mini、HP T620、旧笔记本变成一台万元级数播。实时内核实测最大延迟 50 微秒，SACD ISO 原盘直读，DSD 源码直出。Pro ¥299 终身，RT ¥599 终身，免费试用 3 天。"
     currentPath="/"
 >
-    <section id="home-view" class="page-view home-page-v2">
-        <!-- Compact Hero Section -->
-        <div class="section-container compact-hero-container">
-            <div class="compact-hero">
-                <div class="hero-content">
-                    <span class="hero-badge">💿 Daphile 数播 / 旧电脑复活 / Hi-Fi 反玄学</span>
-                    <h1 class="hero-title">旧电脑，改成 Daphile 数播和低成本 Hi-Fi 系统</h1>
-                    <p class="hero-desc">
-                        这里记录 Daphile 安装调优、二手 DAC 选购、洋垃圾硬件改造和音响反玄学实测。用数据和实战经验，帮你少花钱、少踩坑，把闲置设备变成真正有用的东西。
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="/blog#daphile-roadmap" class="btn btn-primary">开始 Daphile 路线 &rarr;</a>
-                        <a href="/blog?category=audio" class="btn btn-secondary">看反玄学实测</a>
-                        <a href="/qms-features" class="btn" style="border: 1px solid rgba(212, 160, 23, 0.55); background: rgba(212, 160, 23, 0.12); color: #d4a017;">👑 QMS 功能特点 &rarr;</a>
-                    </div>
-                    <div class="hero-extra-link-row">
-                        <a href="/blog/daphile-decoder-buying-guide" class="hero-text-link">二手 DAC 怎么选？&rarr;</a>
-                    </div>
+    <section id="home-view" class="page-view qms-home">
+        <!-- Hero -->
+        <div class="qms-hero">
+            <div class="section-container qms-hero-inner">
+                <span class="qms-hero-badge">七木数播 QMS Audio OS · 免费试用 3 天</span>
+                <h1 class="qms-hero-title">把旧电脑，<br />变成万元级数播</h1>
+                <p class="qms-hero-desc">
+                    QMS 是一个装在旧电脑上的音乐播放系统。闲置的 Mac mini、HP T620 瘦客户机、旧笔记本，装上它，就是一台专门听歌的数播：声音干净、底噪黑、细节多，不用再花上万元买新机器。
+                </p>
+                <div class="hero-buttons qms-hero-buttons">
+                    <a href="https://github.com/cqtvro/qms-download/releases/latest" class="btn btn-qms-gold" target="_blank" rel="noopener">免费下载试用 &rarr;</a>
+                    <a href="/qms-features" class="btn btn-qms-ghost">看看功能特点</a>
                 </div>
-                <div class="hero-entry-panel">
-                    <h3>热门专题入口</h3>
-                    <ul class="hero-entry-list">
-                        <li>
-                            <a href="/blog?category=qms">
-                                <span class="entry-icon">👑</span>
-                                <div class="entry-text">
-                                    <strong>七木数播 QMS 官方专题</strong>
-                                    <p>纯血全内存架构、SACD直读、4.1.1安装</p>
-                                </div>
-                                <span class="entry-arrow">&rarr;</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/blog#daphile-roadmap">
-                                <span class="entry-icon">💿</span>
-                                <div class="entry-text">
-                                    <strong>Daphile 数播完全指南</strong>
-                                    <p>从 U 盘安装到双达菲、内核调优</p>
-                                </div>
-                                <span class="entry-arrow">&rarr;</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/blog?category=audio">
-                                <span class="entry-icon">🔊</span>
-                                <div class="entry-text">
-                                    <strong>Hi-Fi 反玄学实测</strong>
-                                    <p>线材、线电、数播智商税避坑</p>
-                                </div>
-                                <span class="entry-arrow">&rarr;</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/blog/daphile-decoder-buying-guide">
-                                <span class="entry-icon">🔌</span>
-                                <div class="entry-text">
-                                    <strong>300 元 DAC 选购指南</strong>
-                                    <p>小尾巴、桌面解码器、闲鱼避坑</p>
-                                </div>
-                                <span class="entry-arrow">&rarr;</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/blog?category=system">
-                                <span class="entry-icon">💻</span>
-                                <div class="entry-text">
-                                    <strong>旧电脑复活指南</strong>
-                                    <p>SSD、Linux、NAS、软路由</p>
-                                </div>
-                                <span class="entry-arrow">&rarr;</span>
-                            </a>
-                        </li>
+                <p class="qms-hero-note">支持 Mac mini / HP T620 / 旧笔记本和台式机 · 先免费听 3 天，耳朵说了算</p>
+            </div>
+        </div>
+
+        <!-- Measured data -->
+        <div class="section-container">
+            <div class="section-header text-center">
+                <h2 class="section-title">实测说话，不靠玄学</h2>
+                <p class="section-subtitle">延迟，就是系统从收到播放指令到真正出声之间等的时间。等得越久，声音的时间抖动越大。同一台 Mac mini，测了 5,000 次：</p>
+            </div>
+            <div class="qms-measure-grid">
+                <div class="qms-measure-card">
+                    <h3>普通内核</h3>
+                    <p class="qms-measure-num">平均 60 <span>微秒</span></p>
+                    <p class="qms-measure-num qms-measure-bad">最大 1,772 <span>微秒</span></p>
+                    <p class="qms-measure-desc">系统忙起来会卡顿，声音跟着抖</p>
+                </div>
+                <div class="qms-measure-card qms-measure-rt">
+                    <h3>QMS 实时内核</h3>
+                    <p class="qms-measure-num">平均 35 <span>微秒</span></p>
+                    <p class="qms-measure-num qms-measure-good">最大 50 <span>微秒</span></p>
+                    <p class="qms-measure-desc">实时调度，延迟压得又低又稳</p>
+                </div>
+            </div>
+            <p class="text-center qms-measure-foot">最大延迟从 1,772 微秒压到 50 微秒 —— 耳朵听得到的区别，数字上也看得见。</p>
+        </div>
+
+        <!-- Features -->
+        <div class="section-container" id="features">
+            <div class="section-header text-center">
+                <h2 class="section-title">为声音而生的功能</h2>
+                <p class="section-subtitle">每一个功能，都为极致音质而生</p>
+            </div>
+            <div class="qms-features-grid">
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="12" y="12" width="24" height="24" rx="3" /><rect x="20" y="20" width="8" height="8" /><line x1="18" y1="12" x2="18" y2="6" /><line x1="24" y1="12" x2="24" y2="6" /><line x1="30" y1="12" x2="30" y2="6" /><line x1="18" y1="42" x2="18" y2="36" /><line x1="24" y1="42" x2="24" y2="36" /><line x1="30" y1="42" x2="30" y2="36" /><line x1="12" y1="18" x2="6" y2="18" /><line x1="12" y1="30" x2="6" y2="30" /><line x1="42" y1="18" x2="36" y2="18" /><line x1="42" y1="30" x2="36" y2="30" /></svg></div>
+                    <h3>PREEMPT_RT 纯血实时声学内核</h3>
+                    <p>专为发烧友打造的 Linux 实时内核版本。同一台 Mac mini 5,000 次实测：普通内核最大延迟 1,772 微秒，RT 内核最大仅 50 微秒、平均 35 微秒。</p>
+                    <div class="qms-feature-tags"><span>最大延迟 50 微秒</span><span>PREEMPT_RT 实时内核</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="17" /><circle cx="24" cy="24" r="5" fill="currentColor" stroke="none" /><path d="M24 12a12 12 0 0 1 10 18" /></svg></div>
+                    <h3>SACD ISO / CUE 原盘免解压直播</h3>
+                    <p>不用解压超大镜像文件，内存里直接读 SACD ISO 原盘和整轨 CUE，虚拟分轨，毫秒级切歌。</p>
+                    <div class="qms-feature-tags"><span>ISO 原盘</span><span>CUE 分轨</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="14" x2="38" y2="14" /><line x1="10" y1="24" x2="38" y2="24" /><line x1="10" y1="34" x2="38" y2="34" /><circle cx="19" cy="14" r="3" fill="var(--bg-card)" /><circle cx="29" cy="24" r="3" fill="var(--bg-card)" /><circle cx="15" cy="34" r="3" fill="var(--bg-card)" /></svg></div>
+                    <h3>6 档传奇名胆调音 &amp; 10 段录音室 EQ</h3>
+                    <p>纯直通 Bypass，或 300B、KT88、ECC83、2A3、EL34 五档电子管味道一键切换；再加 10 段专业均衡器，31Hz 到 16kHz 随便调。</p>
+                    <div class="qms-feature-tags"><span>6 档名胆</span><span>10 段 EQ</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="17" /><circle cx="24" cy="24" r="6" /><line x1="24" y1="3" x2="24" y2="11" /><line x1="24" y1="37" x2="24" y2="45" /><line x1="3" y1="24" x2="11" y2="24" /><line x1="37" y1="24" x2="45" y2="24" /></svg></div>
+                    <h3>DSD Native / DoP 双模源码直出</h3>
+                    <p>Bit-Perfect 原生直通，不经过系统混音那一层。支持 DSD64 到 DSD512、PCM 最高 768kHz，解码器原样收到什么，就出什么声。</p>
+                    <div class="qms-feature-tags"><span>DSD64 - DSD512</span><span>PCM 768kHz</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 30a12 12 0 0 1 24 0" /><path d="M18 30a6 6 0 0 1 12 0" /><circle cx="24" cy="30" r="2" fill="currentColor" stroke="none" /><line x1="24" y1="32" x2="24" y2="44" /><line x1="18" y1="44" x2="30" y2="44" /></svg></div>
+                    <h3>全场景本地 / NAS / 云盘融合</h3>
+                    <p>机内硬盘、U 盘、局域网 NAS、百度、阿里、夸克、115 云盘都能直接播，还内置网易云音乐扫码登录。</p>
+                    <div class="qms-feature-tags"><span>本地</span><span>NAS</span><span>5大云盘</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18 L30 24 L14 30 Z" fill="currentColor" stroke="none" /><path d="M34 16a10 10 0 0 1 0 16" /><path d="M38 12a16 16 0 0 1 0 24" /></svg></div>
+                    <h3>AirPlay / DLNA 双向投流 &amp; 音乐播不停</h3>
+                    <p>手机、平板上的音乐可以直接投过来播；也能反向推给客厅的音响。歌单、歌词跨设备同步，换歌不断档。</p>
+                    <div class="qms-feature-tags"><span>双向投流</span><span>无感续播</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L40 12 V24 C40 33 33 40 24 43 C15 40 8 33 8 24 V12 Z" /><path d="M17 24 L22 29 L31 19" /></svg></div>
+                    <h3>发烧纯净极简模式 &amp; 硬件级静音防爆音</h3>
+                    <p>一键进入极简听音模式，关掉用不上的后台，省出 200MB+ 内存；开机防爆音、U 盘热插拔重连都替你想好了。</p>
+                    <div class="qms-feature-tags"><span>极简纯净</span><span>硬件守护</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-5-11.7" /><path d="M40 6v9h-9" /></svg></div>
+                    <h3>全能扩展与双槽位无感升级</h3>
+                    <p>U 盘一键装机到机内硬盘，A/B 双槽位升级：新版本出问题，随时回滚到上一个能用的版本，监听系统不断档。</p>
+                    <div class="qms-feature-tags"><span>一键装机</span><span>安全升级</span></div>
+                </article>
+                <article class="qms-feature-card">
+                    <div class="qms-feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="32" height="32" rx="4" /><line x1="8" y1="20" x2="40" y2="20" /><line x1="20" y1="20" x2="20" y2="40" /><circle cx="14" cy="14" r="1.5" fill="currentColor" stroke="none" /><circle cx="30" cy="30" r="4" /></svg></div>
+                    <h3>4 款发烧质感主题 &amp; PC / 手机双端控台</h3>
+                    <p>黑曜石、黑胡桃、暖橡木、银拉丝四款主题；电脑上是三栏专业调音台，手机上也能同步控歌、看频谱和 VU 表。</p>
+                    <div class="qms-feature-tags"><span>4 种主题</span><span>双端控台</span></div>
+                </article>
+            </div>
+            <p class="text-center"><a href="/qms-features" class="link-more">查看全部功能与技术参数 &rarr;</a></p>
+        </div>
+
+        <!-- User voices -->
+        <div class="section-container">
+            <div class="section-header text-center">
+                <h2 class="section-title">他们听完，怎么说</h2>
+                <p class="section-subtitle">都是用户原话，只隐去了名字</p>
+            </div>
+            <div class="qms-quotes-grid">
+                <blockquote class="qms-quote">
+                    <p>“音质远超达菲。”</p>
+                    <footer>—— 一位香港测试用户</footer>
+                </blockquote>
+                <blockquote class="qms-quote">
+                    <p>“和一台 1.8 万元数播难分高下。”</p>
+                    <footer>—— 一位 RT 用户</footer>
+                </blockquote>
+                <blockquote class="qms-quote">
+                    <p>“QMS_RT 在音色及动态方面明显优胜于爵聆 J23P。”</p>
+                    <footer>—— 一位 RT 用户</footer>
+                </blockquote>
+                <blockquote class="qms-quote">
+                    <p>“背景黑不见底，原先听不见的歌手气息声清晰可闻。”</p>
+                    <footer>—— 一位 RT 用户</footer>
+                </blockquote>
+                <blockquote class="qms-quote">
+                    <p>“信号线几十块，换线换 DAC 都不如换七木数播 RT 系统提升大。”</p>
+                    <footer>—— 一位老用户</footer>
+                </blockquote>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="section-container" id="pricing">
+            <div class="section-header text-center">
+                <h2 class="section-title">定价</h2>
+                <p class="section-subtitle">一次买断，终身使用。先免费试用 3 天，满意再买。</p>
+            </div>
+            <div class="qms-pricing-grid">
+                <div class="qms-price-card">
+                    <h3>Pro</h3>
+                    <p class="qms-price"><strong>¥299</strong> / 终身</p>
+                    <ul>
+                        <li>LTS 内核，稳定省心</li>
+                        <li>SACD ISO 原盘直读、DSD 直出</li>
+                        <li>6 档名胆调音 + 10 段 EQ</li>
+                        <li>本地 / NAS / 云盘全场景</li>
+                        <li>免费试用 3 天</li>
                     </ul>
+                    <a href="https://github.com/cqtvro/qms-download/releases/latest" class="btn btn-secondary btn-block" target="_blank" rel="noopener">下载试用 Pro</a>
+                </div>
+                <div class="qms-price-card qms-price-rt">
+                    <h3>RT <span class="qms-price-tag">实时版 · 推荐</span></h3>
+                    <p class="qms-price"><strong>¥599</strong> / 终身</p>
+                    <ul>
+                        <li>PREEMPT_RT 实时内核，实测最大延迟 50 微秒</li>
+                        <li>包含 Pro 的全部功能</li>
+                        <li>为对声音最挑剔的耳朵准备</li>
+                        <li>免费试用 3 天</li>
+                    </ul>
+                    <a href="https://github.com/cqtvro/qms-download/releases/latest" class="btn btn-qms-gold btn-block" target="_blank" rel="noopener">下载试用 RT</a>
                 </div>
             </div>
+            <p class="text-center qms-pricing-note">Pro 老用户按实际交费抵扣，补到 599 就能升 RT。终身版 3 天内不满意，全额退款。</p>
         </div>
 
-        <!-- Quick Routes Section -->
-        <div class="section-container quick-routes-section">
-            <div class="quick-routes">
-                <!-- Route Card 0: QMS Audio OS -->
-                <a href="/qms-features" class="route-card" style="border-color: rgba(212, 160, 23, 0.4); background: linear-gradient(145deg, var(--bg-card) 0%, rgba(212, 160, 23, 0.05) 100%);">
-                    <div class="route-card-header">
-                        <span class="route-badge" style="background: rgba(212, 160, 23, 0.15); color: #d4a017; border: 1px solid rgba(212, 160, 23, 0.3);">👑 七木数播 QMS</span>
-                    </div>
-                    <h3>七木数播 QMS 路线</h3>
-                    <p class="route-desc">适合：追求极致黑背景、纯血转盘与 4K VU 表</p>
-                    <div class="route-chips">
-                        <span class="chip">ISO 4.1.1</span>
-                        <span class="chip">安装教程</span>
-                        <span class="chip">RAM-Disk</span>
-                    </div>
-                    <span class="route-link" style="color: #d4a017;">看功能特点 &rarr;</span>
-                </a>
-                <!-- Route Card 1 -->
-                <a href="/blog#daphile-roadmap" class="route-card">
-                    <div class="route-card-header">
-                        <span class="route-badge badge-daphile">📡 Daphile 数播</span>
-                    </div>
-                    <h3>Daphile 数播路线</h3>
-                    <p class="route-desc">适合：想用旧电脑/瘦客户机做播放器</p>
-                    <div class="route-chips">
-                        <span class="chip">数播安装</span>
-                        <span class="chip">双达菲</span>
-                        <span class="chip">内核调优</span>
-                    </div>
-                    <span class="route-link">开始探索 &rarr;</span>
-                </a>
-                <!-- Route Card 2 -->
-                <a href="/blog?category=audio" class="route-card">
-                    <div class="route-card-header">
-                        <span class="route-badge badge-audio">🔊 反玄学</span>
-                    </div>
-                    <h3>Hi-Fi 反玄学路线</h3>
-                    <p class="route-desc">适合：想避开线材、线电、数播智商税</p>
-                    <div class="route-chips">
-                        <span class="chip">线材真相</span>
-                        <span class="chip">线性电源</span>
-                        <span class="chip">避坑指南</span>
-                    </div>
-                    <span class="route-link">看避坑实测 &rarr;</span>
-                </a>
-                <!-- Route Card 3 -->
-                <a href="/blog/daphile-decoder-buying-guide" class="route-card">
-                    <div class="route-card-header">
-                        <span class="route-badge badge-dac">🔌 低成本</span>
-                    </div>
-                    <h3>低成本选购路线</h3>
-                    <p class="route-desc">适合：想买二手 DAC、小尾巴、洋垃圾硬件</p>
-                    <div class="route-chips">
-                        <span class="chip">闲鱼避坑</span>
-                        <span class="chip">300元解码</span>
-                        <span class="chip">老旧硬件</span>
-                    </div>
-                    <span class="route-link">去选购指南 &rarr;</span>
-                </a>
+        <!-- Download -->
+        <div class="section-container" id="download">
+            <div class="qms-download-band">
+                <h2 class="section-title text-center" style="margin-bottom: 1rem;">下载试用</h2>
+                <p class="text-center qms-download-desc">下载链接始终指向最新版。装好就能听，先免费试用 3 天。</p>
+                <div class="hero-buttons qms-download-buttons">
+                    <a href="https://github.com/cqtvro/qms-download/releases/latest" class="btn btn-qms-gold" target="_blank" rel="noopener">GitHub 下载最新版 &rarr;</a>
+                    <a href="https://pan.baidu.com/s/1j445htW_LeFTTpcvyGT-cQ?pwd=qmsb" class="btn btn-qms-ghost" target="_blank" rel="noopener">百度网盘下载（提取码 qmsb）</a>
+                    <a href="/blog/qms-audio-os-install-guide" class="btn btn-qms-ghost">查看安装教程</a>
+                </div>
+                <p class="text-center qms-download-note">已装好的用户不用重装：在软件里点「检查在线更新」，一键升级到最新版。</p>
             </div>
         </div>
 
-        <!-- Featured Articles Section -->
-        <div class="section-container featured-articles-section">
+        <!-- FAQ / Support -->
+        <div class="section-container" id="support">
+            <div class="section-header text-center">
+                <h2 class="section-title">常见问题</h2>
+                <p class="section-subtitle">先看这里，没解决的点右上角「微信咨询」</p>
+            </div>
+            <div class="qms-faq-list">
+                <details class="qms-faq">
+                    <summary>免费试用怎么算？</summary>
+                    <p>U 盘启动每次只能听 15 分钟；把系统装到机器硬盘里，就能完整试用 72 小时（3 天）。试用不用先交钱。</p>
+                </details>
+                <details class="qms-faq">
+                    <summary>买了之后怎么激活？</summary>
+                    <p>付款后授权码（卡密）会发到你的邮箱，在软件后台自助在线激活就行，不用 U 盘，也不用去网站核销。</p>
+                </details>
+                <details class="qms-faq">
+                    <summary>Pro 升 RT 要补多少钱？</summary>
+                    <p>按你实际交过的钱抵扣，补到 599 为止。比如 Pro 花了 299，补 300 就行。</p>
+                </details>
+                <details class="qms-faq">
+                    <summary>能装在哪些机器上？</summary>
+                    <p>Mac mini、HP T620 瘦客户机、旧笔记本和台式机都可以。建议内存 8GB 以上、用有线网线连接，比 Wi-Fi 更稳。</p>
+                </details>
+                <details class="qms-faq">
+                    <summary>不满意能退吗？</summary>
+                    <p>终身版 3 天内不满意，全额退款。</p>
+                </details>
+                <details class="qms-faq">
+                    <summary>装机、升级遇到问题怎么办？</summary>
+                    <p>点页面右上角的「微信咨询」，直接找七木。安装教程在博客里也有，一步一步照着做就行。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- Blog -->
+        <div class="section-container" id="blog">
             <div class="column-header">
-                <h2 class="sub-section-title">最新折腾记录</h2>
+                <h2 class="sub-section-title">博客 · 折腾记录</h2>
                 <a href="/blog" class="link-more">查看全部文章 &rarr;</a>
             </div>
+            <p class="qms-blog-sub">安装教程、实测文章都在老机复活博客，这里是最新几篇。</p>
             <div class="posts-grid home-posts-grid">
                 {featuredPosts.map(post => (
                     <PostCard
@@ -177,89 +255,424 @@ const featuredPosts = sortedPosts.slice(0, 4);
             </div>
         </div>
 
-        <!-- Tool Strip -->
-        <div class="tool-strip-section">
-            <div class="section-container">
-                <div class="tool-strip">
-                    <div class="tool-strip-content">
-                        <span class="tool-strip-icon">🛠️</span>
-                        <p class="tool-strip-text">
-                            <strong>不知道你的老机器还能干什么？</strong>
-                            <span>输入 CPU / 内存 / 硬盘类型，生成升级建议和适用系统。</span>
-                        </p>
-                    </div>
-                    <a href="#calculator-anchor" class="btn btn-primary btn-sm btn-tool-strip">打开配置诊断</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Topic Grid Section -->
-        <div class="section-container topic-grid-section">
-            <div class="section-header text-center">
-                <h2 class="section-title">折腾专题专栏</h2>
-                <p class="section-subtitle">按主题快速检索，精准击破痛点</p>
-            </div>
-            <div class="topic-mini-grid">
-                <a href="/blog?category=daphile" class="topic-mini-card">
-                    <span class="topic-icon bg-orange-light">📀</span>
-                    <div class="topic-info">
-                        <h3>Daphile 教程</h3>
-                        <p>数播系统安装与进阶调优</p>
-                    </div>
-                </a>
-                <a href="/blog/daphile-decoder-buying-guide" class="topic-mini-card">
-                    <span class="topic-icon bg-blue-light">🔌</span>
-                    <div class="topic-info">
-                        <h3>二手 DAC</h3>
-                        <p>解码器避坑与300元高性价比选购</p>
-                    </div>
-                </a>
-                <a href="/blog?category=audio" class="topic-mini-card">
-                    <span class="topic-icon bg-red-light">🔊</span>
-                    <div class="topic-info">
-                        <h3>反玄学实测</h3>
-                        <p>揭露发烧线材与电源避坑指南</p>
-                    </div>
-                </a>
-                <a href="/blog?category=notebook" class="topic-mini-card">
-                    <span class="topic-icon bg-green-light">💻</span>
-                    <div class="topic-info">
-                        <h3>旧笔记本</h3>
-                        <p>清灰保养、硬件升级与系统复活</p>
-                    </div>
-                </a>
-                <a href="/blog?category=desktop" class="topic-mini-card">
-                    <span class="topic-icon bg-purple-light">🖥️</span>
-                    <div class="topic-info">
-                        <h3>NAS / 服务器</h3>
-                        <p>软路由、轻量NAS与家用服务器搭建</p>
-                    </div>
-                </a>
-                <a href="/blog?category=system" class="topic-mini-card">
-                    <span class="topic-icon bg-teal-light">⚙️</span>
-                    <div class="topic-info">
-                        <h3>系统优化</h3>
-                        <p>极简 Linux 方案与系统内核调优</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- Calculator Section -->
+        <!-- Calculator (kept from the old homepage) -->
         <div class="section-container calculator-section" id="calculator-anchor">
+            <div class="section-header text-center">
+                <h2 class="section-title">老机器还能干什么？</h2>
+                <p class="section-subtitle">输入 CPU / 内存 / 硬盘类型，生成升级建议和适用系统</p>
+            </div>
             <div class="calculator-wrapper">
                 <Calculator />
             </div>
         </div>
 
-        <!-- Footer Profile Intro -->
-        <div class="homepage-footer-profile">
-            <div class="section-container text-center">
-                <p class="profile-intro-text">
-                    由 <strong>七木</strong> 维护，专注低成本硬件改造、Daphile 数播完全指南与 Hi-Fi 反玄学实测。
-                </p>
-                <a href="/about" class="profile-more-link">了解更多关于本站 &rarr;</a>
+        <!-- Closing CTA -->
+        <div class="section-container">
+            <div class="qms-closing-cta">
+                <h2>先免费听三天，耳朵说了算</h2>
+                <p>不用先交钱，不用换机器。闲置的旧电脑装上 QMS，今晚就能听。</p>
+                <div class="hero-buttons" style="justify-content: center;">
+                    <a href="https://github.com/cqtvro/qms-download/releases/latest" class="btn btn-qms-gold" target="_blank" rel="noopener">免费下载试用 &rarr;</a>
+                    <a href="/qms-features" class="btn btn-qms-ghost">看看功能特点</a>
+                </div>
             </div>
         </div>
     </section>
 </Layout>
+
+<style>
+    .qms-home .section-title {
+        margin-bottom: 1rem;
+    }
+    .qms-home .section-subtitle {
+        color: var(--text-muted);
+        line-height: 1.7;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    /* Gold CTA buttons (QMS accent) */
+    .btn-qms-gold {
+        background: #d4a017;
+        color: #1a1405 !important;
+        box-shadow: 0 4px 14px rgba(212, 160, 23, 0.35);
+    }
+    .btn-qms-gold:hover {
+        background: #e0ad1f;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 160, 23, 0.45);
+    }
+    .btn-qms-ghost {
+        background: transparent;
+        color: #e8eef4 !important;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-qms-ghost:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-2px);
+    }
+    /* Ghost buttons on light sections keep readable text */
+    .qms-download-band .btn-qms-ghost,
+    .qms-closing-cta .btn-qms-ghost {
+        color: #e8eef4 !important;
+    }
+
+    /* Hero */
+    .qms-hero {
+        background: linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%);
+        color: #e8eef4;
+    }
+    .qms-hero-inner {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+    }
+    .qms-hero-badge {
+        display: inline-block;
+        background: rgba(212, 160, 23, 0.15);
+        border: 1px solid rgba(212, 160, 23, 0.45);
+        color: #e8c95a;
+        padding: 0.5rem 1.1rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        margin-bottom: 1.5rem;
+    }
+    .qms-hero-title {
+        font-size: 3.4rem;
+        line-height: 1.2;
+        font-weight: 900;
+        color: #ffffff;
+        margin: 0 0 1.25rem;
+        letter-spacing: -1px;
+    }
+    .qms-hero-desc {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #b8c7d6;
+        max-width: 680px;
+        margin: 0 0 2rem;
+    }
+    .qms-hero-buttons {
+        margin-bottom: 1.25rem;
+    }
+    .qms-hero-note {
+        color: #8ba0b5;
+        font-size: 0.92rem;
+        margin: 0;
+    }
+
+    /* Measured data */
+    .qms-measure-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 2rem 0 1.25rem;
+    }
+    .qms-measure-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        text-align: center;
+    }
+    .qms-measure-card h3 {
+        margin: 0 0 16px;
+        font-size: 1.15rem;
+        color: var(--text-main);
+    }
+    .qms-measure-num {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin: 0 0 4px;
+    }
+    .qms-measure-num span {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+    .qms-measure-bad {
+        color: #c0392b;
+    }
+    .qms-measure-good {
+        color: #b08a1a;
+    }
+    .qms-measure-desc {
+        color: var(--text-muted);
+        margin: 12px 0 0;
+        font-size: 0.95rem;
+    }
+    .qms-measure-rt {
+        border-color: rgba(212, 160, 23, 0.5);
+        background: linear-gradient(145deg, var(--bg-card) 0%, rgba(212, 160, 23, 0.06) 100%);
+    }
+    .qms-measure-foot {
+        color: var(--text-muted);
+        line-height: 1.7;
+    }
+
+    /* Feature cards (same look as /qms-features) */
+    .qms-features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin: 32px 0 24px;
+    }
+    .qms-feature-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .qms-feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+    .qms-feature-icon {
+        width: 56px;
+        height: 56px;
+        border: 2px solid #d4a017;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #d4a017;
+        margin-bottom: 20px;
+    }
+    .qms-feature-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+    .qms-feature-card h3 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+        margin: 0 0 12px;
+        color: var(--text-main);
+    }
+    .qms-feature-card p {
+        font-size: 0.95rem;
+        line-height: 1.75;
+        color: var(--text-muted);
+        margin: 0 0 20px;
+        flex: 1;
+    }
+    .qms-feature-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .qms-feature-tags span {
+        background: rgba(212, 160, 23, 0.12);
+        color: #b08a1a;
+        border: 1px solid rgba(212, 160, 23, 0.25);
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    /* Quotes */
+    .qms-quotes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 2rem;
+    }
+    .qms-quote {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-left: 4px solid #d4a017;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 0;
+    }
+    .qms-quote p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--text-main);
+        margin: 0 0 12px;
+        font-weight: 600;
+    }
+    .qms-quote footer {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    /* Pricing */
+    .qms-pricing-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 2rem auto 1.25rem;
+        max-width: 860px;
+    }
+    .qms-price-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 28px;
+    }
+    .qms-price-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.4rem;
+        color: var(--text-main);
+    }
+    .qms-price {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        margin: 0 0 20px;
+    }
+    .qms-price strong {
+        font-size: 2.2rem;
+        color: var(--text-main);
+    }
+    .qms-price-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+    }
+    .qms-price-card li {
+        padding: 8px 0 8px 26px;
+        position: relative;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+    .qms-price-card li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #d4a017;
+        font-weight: 800;
+    }
+    .qms-price-rt {
+        border-color: rgba(212, 160, 23, 0.55);
+        background: linear-gradient(145deg, var(--bg-card) 0%, rgba(212, 160, 23, 0.06) 100%);
+    }
+    .qms-price-tag {
+        font-size: 0.8rem;
+        background: rgba(212, 160, 23, 0.15);
+        color: #b08a1a;
+        border: 1px solid rgba(212, 160, 23, 0.3);
+        border-radius: 6px;
+        padding: 3px 8px;
+        vertical-align: middle;
+    }
+    .qms-pricing-note {
+        color: var(--text-muted);
+        line-height: 1.7;
+    }
+
+    /* Download band */
+    .qms-download-band {
+        background: linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%);
+        border-radius: 20px;
+        padding: 48px 32px;
+        color: #e8eef4;
+    }
+    .qms-download-band .section-title {
+        color: #ffffff;
+    }
+    .qms-download-desc {
+        color: #b8c7d6;
+        margin: 0 0 1.75rem;
+    }
+    .qms-download-buttons {
+        justify-content: center;
+        margin-bottom: 1.25rem;
+    }
+    .qms-download-note {
+        color: #8ba0b5;
+        font-size: 0.92rem;
+        margin: 0;
+    }
+
+    /* FAQ */
+    .qms-faq-list {
+        max-width: 820px;
+        margin: 2rem auto 0;
+    }
+    .qms-faq {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 12px;
+    }
+    .qms-faq summary {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--text-main);
+        cursor: pointer;
+        list-style: none;
+    }
+    .qms-faq summary::-webkit-details-marker {
+        display: none;
+    }
+    .qms-faq summary::after {
+        content: '+';
+        float: right;
+        color: #d4a017;
+        font-weight: 800;
+    }
+    .qms-faq[open ] summary::after {
+        content: '−';
+    }
+    .qms-faq p {
+        color: var(--text-muted);
+        line-height: 1.75;
+        margin: 12px 0 0;
+    }
+
+    /* Blog */
+    .qms-blog-sub {
+        color: var(--text-muted);
+        margin: -0.5rem 0 1.5rem;
+    }
+
+    /* Closing CTA */
+    .qms-closing-cta {
+        background: linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%);
+        border-radius: 20px;
+        padding: 48px 32px;
+        text-align: center;
+        color: #e8eef4;
+    }
+    .qms-closing-cta h2 {
+        color: #ffffff;
+        margin: 0 0 12px;
+        font-size: 1.8rem;
+    }
+    .qms-closing-cta p {
+        color: #b8c7d6;
+        margin: 0 0 24px;
+    }
+
+    @media (max-width: 900px) {
+        .qms-features-grid,
+        .qms-quotes-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .qms-hero-title {
+            font-size: 2.6rem;
+        }
+    }
+    @media (max-width: 600px) {
+        .qms-features-grid,
+        .qms-quotes-grid,
+        .qms-measure-grid,
+        .qms-pricing-grid {
+            grid-template-columns: 1fr;
+        }
+        .qms-hero-title {
+            font-size: 2.2rem;
+        }
+        .qms-hero-inner {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+    }
+</style>
