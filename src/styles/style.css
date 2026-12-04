@@ -2161,6 +2161,11 @@ button {
     line-height: 1.6;
 }
 
+.footer-contact a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
 .footer-links h4 {
     font-size: 1rem;
     font-weight: 800;
