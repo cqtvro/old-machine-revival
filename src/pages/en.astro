@@ -96,6 +96,11 @@ import Layout from '../layouts/Layout.astro';
                 </div>
                 <p class="en-cta-note">Works on: Mac mini, HP T620 thin clients, old laptops and PCs.</p>
             </div>
+
+            <div class="en-contact">
+                <h2 class="sub-section-title">Contact</h2>
+                <p>Questions about QMS, installation help, or anything else? Email us at <a href="mailto:qms@muse.ai">qms@muse.ai</a> &mdash; we reply in English.</p>
+            </div>
         </div>
     </section>
 </Layout>
@@ -108,7 +113,8 @@ import Layout from '../layouts/Layout.astro';
     .en-measured,
     .en-features,
     .en-quotes,
-    .en-pricing {
+    .en-pricing,
+    .en-contact {
         margin: 0 0 48px;
     }
     .en-measured > p,
@@ -247,6 +253,14 @@ import Layout from '../layouts/Layout.astro';
     .en-cta-note {
         color: var(--text-muted);
         margin: 20px 0 0;
+    }
+    .en-contact p {
+        color: var(--text-muted);
+        line-height: 1.75;
+    }
+    .en-contact a {
+        color: #b08a1a;
+        font-weight: 700;
     }
     @media (max-width: 900px) {
         .en-quotes-grid,
