@@ -224,15 +224,4 @@ bannerGradient: "linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%)"
 
 ---
 
-## 🎁 官方限时早鸟特惠进行中
-
-*   **官方正式定价**：<del>¥ 299 元</del>
-*   **首发限时特惠价**：**¥ 99 元**（直降 200 元，仅限 10 月 8 日 24:00 前）
-*   **一份投入，终身进化**：包含完整系统激活、一对一专属指导与终身 OTA 极速升级权益。
-
-<div style="text-align: center; margin: 32px 0;">
-  <img src="./images/qms-audio-os-install-guide/contact-qr.png" alt="官方微信二维码" style="max-width: 240px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); margin: 0 auto; display: inline-block;" />
-  <p style="margin-top: 12px; font-size: 14px; color: #888;">👉 微信扫码添加官方客服，发送【七木数播411】获取专属指导与 99 元早鸟特惠 👈</p>
-</div>
-
 *祝您在七木数播带来的纯粹声音世界里，重拾音乐最真挚的感动！*
