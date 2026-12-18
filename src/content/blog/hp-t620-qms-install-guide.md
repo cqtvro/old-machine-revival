@@ -17,8 +17,6 @@ bannerGradient: "linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%)"
 
 ## 镜像下载
 
-*   **系统官方镜像（GitHub，最新版安装 ISO）**：
-    👉 **[点击前往 GitHub 下载安装 ISO](https://github.com/cqtvro/qms-download/releases/latest)**
 *   **系统官方镜像（百度网盘，最新版安装 ISO）**：
     👉 **[百度网盘下载最新安装 ISO](https://pan.baidu.com/s/1j445htW_LeFTTpcvyGT-cQ?pwd=qmsb)**（提取码：`qmsb`）
 
