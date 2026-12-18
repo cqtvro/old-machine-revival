@@ -45,11 +45,9 @@ bannerGradient: "linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%)"
 *   **临时显示器与键盘**（可选）：仅首次开机确认 IP 和按引导项使用，安装落盘后完全无需显示器与键鼠（脱机开机秒入系统）。
 
 ### 2. 软件与镜像下载
-*   **系统官方镜像（GitHub，最新版安装 ISO）**：
-    👉 **[点击前往 GitHub 下载安装 ISO](https://github.com/cqtvro/qms-download/releases/latest)**
 *   **系统官方镜像（百度网盘，最新版安装 ISO）**：
-    👉 **[百度网盘下载最新安装 ISO](https://pan.baidu.com/s/1K6iMTY7ONZ6wlqKVrv8KOg?pwd=qmsb)**（提取码：`qmsb`）
-*   **官方写盘工具**：推荐使用 **Rufus**（Windows 平台，绿色免安装）。
+    👉 **[百度网盘下载最新安装 ISO](https://pan.baidu.com/s/1j445htW_LeFTTpcvyGT-cQ?pwd=qmsb)**（提取码：`qmsb`）
+*   **官方写盘工具**：只能用 **Rufus 4.13 版**（上面的百度网盘分享里有）。4.16 版写出来的盘大多引导不了，设置全部默认、点确定 OK 就行。
 
 ---
 
@@ -57,7 +55,7 @@ bannerGradient: "linear-gradient(135deg, #091528 0%, #102a45 50%, #050b14 100%)"
 
 使用 Windows 电脑与 **Rufus** 工具制作启动 U 盘：
 
-1. 将准备好的 U 盘插入电脑，打开 **Rufus**；
+1. 将准备好的 U 盘插入电脑，打开 **Rufus 4.13 版**（不要用 4.16 版，写出来大多引导不了）；
 2. **设备**：下拉菜单确认选中刚才插入的 U 盘；
 3. **引导类型选择**：点击右侧【选择】按钮，找到并选中下载好的 `QMS-Audio-OS-v4.1.1-PRO.iso` 镜像；
 4. **分区类型与目标系统**：
